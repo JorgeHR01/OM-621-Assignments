@@ -2,19 +2,17 @@
 
 ## Executive Summary
 
-For my three OM 621 assignments at California State University San Marcos, I looked at how a company could budget for transportation costs when it takes weeks or even months to receive an invoice. I chose Hunter Industries in San Marcos for my [Assignment 1 case](story/assignment_1.pdf) and used the course datasets for Assignments 2 and 3.
+How can a company budget for transportation when invoices arrive weeks after a shipment? I chose Hunter Industries in San Marcos for my Assignment 1 case and used the OM 621 course data for Assignments 2 and 3.
 
-One shipment in the dataset left site US77 for Dallas on November 6, 2023. The invoice for **$104,107.73** arrived on January 5, 2024. If the Director of Supply Chain used only the invoices received by December 31 to calculate the year's transportation costs, this November shipment would be missing from the total.
+One shipment left site US77 for Dallas on November 6, 2023. The **$104,107.73** invoice arrived on January 5, 2024. A year-end report based only on invoices received by December 31 would have missed that expense.
 
-I used [Python](notebook/assignment_2.ipynb) to calculate the time between the shipping and invoice dates for 208,799 transportation records. The median delay was 12 days. When I [broke down the delay by transportation mode](plots/q4_after.png), the median for Less Than Container Load was 60 days, the same as the Dallas shipment.
+In Question 3 of my [Python notebook](notebook/assignment_2.ipynb), the 50% row in `tr["delay"].describe()` shows a median delay of **12 days** across 208,799 records. For [Less Than Container Load](plots/q4_after.png), the median was **60 days**, the same as the Dallas shipment. I would check for outstanding invoices in that mode first at month-end.
 
-I then used [Power BI](pbi/transportation_costs.pbix) to compare costs and delays by site, division, and transportation mode and to forecast the next 12 months of transportation costs.
+**Power BI demo.** In the [Power BI report](pbi/transportation_costs.pbix), open **Forecasting by Mode** with all filters cleared. The solid blue line shows monthly costs by shipping date. The dashed orange line shows the 2025 forecast.
 
-[![All modes. Historical monthly costs in blue through December 2024 and a dashed orange 2025 forecast with a shaded band.](pbi/forecast.png)](pbi/forecast.png)
+[![Monthly transportation costs from January 2022 through December 2024 in blue and the 2025 forecast in orange.](pbi/forecast.png)](pbi/forecast.png)
 
-*The blue line shows the monthly costs for 2022 through 2024. The dashed orange line shows the 2025 forecast for all modes combined. My [Power BI walkthrough](pbi/README.md) shows how to compare individual modes.*
-
-Given the longer delays, I would start by checking which container shipments were still waiting on an invoice at the end of each month.
+Switch between **Less Than Container Load** and **Full Container Load**. Spending on the first rose over the three years while spending on the second stayed fairly steady. I would review their forecasts separately before setting the budget.
 
 ## Assignment 1 — Storytelling with data
 
@@ -33,7 +31,7 @@ I would then request sample shipment and invoice records, check for missing date
 
 ### My 3-Minute Story
 
-*Question 4, pages 3 and 4 of my [original report](story/assignment_1.pdf).*
+*From Assignment 1, Question 4.*
 
 Hunter Industries relies on transportation to move products across its operations and to customers. However, transportation invoices may arrive weeks or even months after a shipment takes place. If the Director of Supply Chain looks only at invoices that have already been received, the company's reported transportation spending may understate what Hunter has committed to paying. The problem becomes more difficult because shipments can originate from different business areas and use different transportation modes. This means delayed invoices affect more than just the company's estimate of total transportation spending. They can also make it difficult to determine how much transportation cost should be allocated to each business area and how much should be budgeted for upcoming periods.
 
@@ -43,7 +41,7 @@ Therefore, I believe we should use Hunter's shipment activity alongside historic
 
 ### Storyboard
 
-[![Six panels trace the delay, its budget impact, the missing amount, the forecast and the allocation decision.](story/storyboard.jpg)](story/storyboard.jpg)
+[![Six panels trace the delay, its budget impact, the missing amount, the forecast and the allocation decision.](plots/storyboard.jpg)](plots/storyboard.jpg)
 
 *For Question 5, I started my storyboard with the delay between the shipment and the invoice. I then showed how that delay would affect the director's estimate of current spending, the budget for upcoming months, and the amount allocated to each business area.*
 
@@ -53,13 +51,13 @@ Therefore, I believe we should use Hunter's shipment activity alongside historic
 | --- | --- |
 | [Python notebook](notebook/assignment_2.ipynb) | My code, before and after visualizations, and commentary for each question |
 | [Data](data/tr_data_22_24.csv) | The original transportation records from 2022 through 2024 |
-| [Plots](plots/) | All 13 of my final visualizations |
+| [Plots](plots/) | My 13 final Python plots and the Assignment 1 storyboard |
 
 ### Question 1 — Comparing the data with what I requested in Assignment 1
 
 The dataset included both dates, the invoice amount, the manufacturing site, the transportation mode, the division code, the region, and the destination. However, every record already had an invoice date and amount. This allowed me to calculate how long it took to receive an invoice. I would still need the current invoice status to identify which shipments had yet to be invoiced.
 
-There were also 8,250 records without a site, 642 without a transportation mode, and 22,956 without a division. I kept these records when calculating overall spending and excluded the missing labels when comparing specific categories.
+There were also 8,250 records without a site, 642 without a transportation mode, and 22,956 without a division. I included these records in the overall spending total. When I compared sites, for example, I left out the records that had no site code.
 
 ### Question 2 — Manufacturing sites and transportation modes
 
@@ -97,48 +95,60 @@ I also [separated the monthly totals by transportation mode](plots/q5_modes_afte
 
 ## Assignment 3 — Creating the Power BI dashboard
 
-For the third assignment, I used [three data files](data/assignment_3/) to create my [Power BI report](pbi/transportation_costs.pbix). The site and division files allowed me to display names in place of codes. For example, [the site file](data/assignment_3/site_data.csv) identifies US77 as Louisville.
+I connected the [transportation records](data/tr_data_22_24.csv) to the [site data](data/site_data.csv) and [division data](data/division_data.csv). I matched `site` to `manufacturing_site` and `division` to `division_code`. That allowed me to see that US77, the site with the most transportation tasks in Assignment 2, was Louisville.
 
-### 1. Overview
+The screenshots show all categories. You can select an image to enlarge it or open the [Power BI report](pbi/transportation_costs.pbix) in Power BI Desktop to try the filters.
 
-[![All years. The cost comparison by mode and region appears beside site cost and average delay cards.](pbi/overview.png)](pbi/overview.png)
+### Overview
 
-Louisville had the highest total transportation cost at $1,236,465,027.18. However, it took an average of 18.98 days to receive an invoice in Louisville compared with 26.83 days in Guangzhou. Chon Buri had the longest average delay at 26.94 days.
+[![Transportation costs by mode and region beside total cost and average invoice delay for each site.](pbi/overview.png)](pbi/overview.png)
 
-### 2. Delay Analysis
+Louisville had the highest transportation cost at $1,236,465,027.18. However, its average invoice delay was 18.98 days compared with 26.83 days in Guangzhou and 26.94 days in Chon Buri.
 
-[![All sites, divisions and years. The longest average delays are for less-than-container loads. Ten histograms appear in two columns.](pbi/delay.png)](pbi/delay.png)
+**Try it.** Select **2024** under **Year** and hover over the blue **AMER** bar for **Less Than Container Load**. The cost for that region and mode was about **$294 million** in 2024. Clear the year selection to return to the three-year totals.
 
-I used a bar chart to show the average delay with one standard deviation on either side. The histograms show how the delays were distributed for each mode. The table below compares these averages with the medians from my Assignment 2 boxplot.
+### Delay Analysis
+
+[![Average invoice delays with one standard deviation on either side and ten histograms showing how the delays vary by mode.](pbi/delay.png)](pbi/delay.png)
+
+The bars show the average delay in days. The error bars show one standard deviation on either side of the average. I used the histograms to see how often each delay occurred. For Less Than Container Load, invoices took anywhere from 1 to 120 days to arrive.
 
 | Transportation mode | Median delay in Python (days) | Average delay in Power BI (days) |
 | --- | ---: | ---: |
 | Less Than Container Load | 60 | 60.48 |
 | Full Container Load | 31 | 30.55 |
 
-### 3. Forecasting by Mode
+**Try it.** Select **Louisville** under **Site City** and leave all years and divisions selected. For Less Than Container Load, the average changes from **60.48 days** across all sites to **60.28 days** in Louisville. Even though Louisville averaged 18.98 days across all modes, I would still allow about two months for this type of invoice. Clear the site selection before comparing other sites.
 
-I used a 12-month seasonal cycle for the [forecast shown in the executive summary](pbi/forecast.png). The shaded area around the forecast represents the 95% confidence interval. To compare the two container modes, you can select each one separately while keeping the same site and division.
+### Forecasting by Mode
 
-### 4. Data, Terms, and Definitions
+I grouped the invoice amounts by shipping month in Python and used the same monthly breakdown in Power BI. Across all modes, the total dropped from $123.28 million in November 2024 to $67.52 million in December. I saw a similar drop at the end of 2022 and 2023.
 
-I included the project overview, data sources, definitions, and contact information on the last page. You can access it using the information button in the upper right corner of the other three pages.
+For the [forecast in the executive summary](#executive-summary), I used a 12-month seasonal cycle to forecast the next 12 months. The shaded area shows the 95% confidence interval.
+
+**Try it.** Select a division and keep **Site City** set to **All**. Compare the two container modes one at a time. Does the division follow the same spending pattern as the company? Clear both selections to see the combined forecast again.
+
+### Data, Terms, and Definitions
+
+I included the project overview, sources, definitions, and contact information on the last page. In Power BI Desktop's editing view, hold **Ctrl** and click the information button in the upper right corner of any of the three report pages. Use the back button to return to the previous page.
 
 ## Overall conclusion
 
-Going back to the Dallas shipment, I included the $104,107.73 in the November 2023 total because that was when the shipment took place. In December, the director would still have needed an estimate for that shipment. Once the invoice arrived in January, the company could replace the estimate with the actual amount so it would only count the cost once.
+I included the Dallas shipment in the November 2023 total because I grouped costs by shipping date. At the end of December, the director would still have needed an estimate. When the invoice came in on January 5, the company could replace that estimate with $104,107.73 and count the shipment only once.
 
 ## Opening the notebook and dashboard
 
 1. Download the repository and keep the `data`, `notebook`, `plots`, and `pbi` folders together.
-2. Open the notebook in VS Code or Jupyter with pandas and plotnine installed. Run the cells in order from the `notebook` folder. The notebook reads `../data/tr_data_22_24.csv` and saves the final visualizations in `../plots/`.
-3. Open the PBIX file in Power BI Desktop on Windows. My [dashboard walkthrough](pbi/README.md) includes examples for each page. To refresh a local copy, point the three sources to the [Assignment 3 data folder](data/assignment_3/). I listed the file names and matching columns in the [data README](data/README.md).
+2. Open [assignment_2.ipynb](notebook/assignment_2.ipynb) in VS Code or Jupyter with pandas and plotnine installed. Run the cells in order from the `notebook` folder. The notebook reads `../data/tr_data_22_24.csv` and saves the final visualizations in `../plots/`.
+3. Open [transportation_costs.pbix](pbi/transportation_costs.pbix) in Power BI Desktop on Windows. The report includes the imported data. To refresh it, point each of the three sources to its matching CSV in [data](data/).
+
+The transportation CSVs in my two submissions had identical contents, so I included one copy here. Assignment 3 also used the site and division tables. Keep division codes such as `0790` as text to preserve the leading zero.
 
 ## References
 
-- [Assignment 1 report](story/assignment_1.pdf). Questions 4 and 5 include my 3-minute story and storyboard. The references I used for the case are on page 7.
-- [Assignment 2 notebook](notebook/assignment_2.ipynb). I listed the course lectures and resources I used with the [transportation data](data/tr_data_22_24.csv) in the References section.
-- [Assignment 3 Power BI report](pbi/transportation_costs.pbix). The last page identifies the data sources. The screenshots above show the report with all categories included.
+- **Assignment 1.** My 3-minute story and storyboard are from my original report. I used Hunter Industries' company information and OM 621 lectures on context, effective visuals, clutter, and attention.
+- **Assignment 2.** My [Python notebook](notebook/assignment_2.ipynb) includes the references for the analysis and visualizations.
+- **Assignment 3.** The last page of my [Power BI report](pbi/transportation_costs.pbix) identifies the data sources.
 
 Jorge Hernandez Ramirez | OM 621 | Fall 2026
 
