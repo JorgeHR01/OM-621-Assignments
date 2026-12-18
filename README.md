@@ -4,7 +4,7 @@
 
 How can a company budget for transportation when invoices arrive weeks after a shipment? I chose Hunter Industries in San Marcos for my Assignment 1 case and used the OM 621 course data for Assignments 2 and 3.
 
-One shipment left site US77 for Dallas on November 6, 2023. The **$104,107.73** invoice arrived on January 5, 2024. A year-end report based only on invoices received by December 31 would have missed that expense.
+On November 6, 2023, a Less Than Container Load shipment left the Louisville manufacturing site (US77) for Dallas. The **$104,107.73** invoice arrived 60 days later, on January 5, 2024. If the company had relied solely on invoices received by December 31 to calculate its transportation costs for 2023, this shipment would have been left out of the total.
 
 In Question 3 of my [Python notebook](notebook/assignment_2.ipynb), the 50% row in `tr["delay"].describe()` shows a median delay of **12 days** across 208,799 records. For [Less Than Container Load](plots/q4_after.png), the median was **60 days**, the same as the Dallas shipment. I would check for outstanding invoices in that mode first at month-end.
 
@@ -12,13 +12,13 @@ In Question 3 of my [Python notebook](notebook/assignment_2.ipynb), the 50% row 
 
 [![Monthly transportation costs from January 2022 through December 2024 in blue and the 2025 forecast in orange.](pbi/forecast.png)](pbi/forecast.png)
 
-Switch between **Less Than Container Load** and **Full Container Load**. Spending on the first rose over the three years while spending on the second stayed fairly steady. I would review their forecasts separately before setting the budget.
+Switch between **Less Than Container Load** and **Full Container Load**. Both transportation modes followed a similar seasonal pattern, with spending generally increasing throughout the year before dropping in December. However, annual spending on Less Than Container Load nearly doubled between 2022 and 2024, while annual spending on Full Container Load remained relatively consistent. Given this difference, I would forecast transportation costs separately for each mode when preparing the budget.
 
 ## Assignment 1 — Storytelling with data
 
 ### Who, What, and How
 
-As a consultant working with the Director of Supply Chain at Hunter Industries, I wanted to determine how much the company had committed to paying for transportation and how much of that cost belonged to each business area.
+For Assignment 1, I took on the role of a consultant advising the Director of Supply Chain at Hunter Industries. My objective was to determine how much the company had committed to paying for transportation, including shipments that had yet to be invoiced, and how those costs should be allocated across its business divisions.
 
 I would first meet with the director and my manager at the consulting firm to go over the company's budgeting process. I would also ask the analysts, data engineers, and program managers how they match shipments to invoices and what they do when an invoice arrives after they have prepared the monthly report.
 
@@ -55,7 +55,7 @@ Therefore, I believe we should use Hunter's shipment activity alongside historic
 
 ### Question 1 — Comparing the data with what I requested in Assignment 1
 
-The dataset included both dates, the invoice amount, the manufacturing site, the transportation mode, the division code, the region, and the destination. However, every record already had an invoice date and amount. This allowed me to calculate how long it took to receive an invoice. I would still need the current invoice status to identify which shipments had yet to be invoiced.
+The dataset included the shipping date, invoice date, invoice amount, manufacturing site, transportation mode, division code, region, and destination. Since every shipment in the dataset already had an invoice date and amount, I could determine how long it took to receive each invoice and examine historical transportation costs. However, to estimate current outstanding transportation costs, I would also need an updated list of shipments and their corresponding invoice statuses. This allowed me to calculate how long it took to receive an invoice. I would still need the current invoice status to identify which shipments had yet to be invoiced.
 
 There were also 8,250 records without a site, 642 without a transportation mode, and 22,956 without a division. I included these records in the overall spending total. When I compared sites, for example, I left out the records that had no site code.
 
@@ -75,7 +75,7 @@ tr["delay"] = (tr["invoice_date"] - tr["shipping_date"])
 
 For the Dallas shipment, the difference between November 6 and January 5 was 60 days. Across all shipments, the delays ranged from 1 to 120 days.
 
-The [three regions](plots/q3_1B_after.png) had similar delay distributions. I saw more of a difference when I separated the data by [manufacturing site](plots/q3_1D_after.png) and transportation mode. I also found that [invoice amounts generally increased as the delay increased](plots/q3_2B_after.png), although the amounts varied considerably.
+The [three regions](plots/q3_1B_after.png) had similar invoice delay distributions, with a median of 12 days in each region. When I compared [manufacturing sites](plots/q3_1D_after.png), the median delay ranged from 12 to 15 days. The differences were more pronounced across transportation modes. I also found that [larger invoice amounts were generally associated with longer delays](plots/q3_2B_after.png) across all three regions. However, the variation in invoice amounts suggests that delay alone would be insufficient to estimate the cost of an individual shipment.
 
 [![Less-than-container loads have the longest median delay, followed by full containers. Both parcel modes have short delays.](plots/q4_after.png)](plots/q4_after.png)
 
@@ -91,7 +91,7 @@ My first visualization showed each individual invoice amount by shipping date. G
 
 *Monthly transportation costs generally increased over the three years and dropped from November to December each year.*
 
-I also [separated the monthly totals by transportation mode](plots/q5_modes_after.png). Spending on Less Than Container Load increased considerably over the three years, while spending on Full Container Load remained relatively stable. I wanted to see how that difference would carry over to the forecast in Power BI.
+ I also [separated the monthly totals by transportation mode](plots/q5_modes_after.png). Annual transportation costs for Less Than Container Load increased from $320.71 million in 2022 to $604.61 million in 2024. Over the same period, annual costs for Full Container Load decreased slightly from $285.32 million to $283.02 million. Although both modes followed a similar seasonal pattern, their annual spending trends differed considerably. I wanted to see how that difference would carry over to the forecast in Power BI.
 
 ## Assignment 3 — Creating the Power BI dashboard
 
@@ -103,7 +103,7 @@ The screenshots show all categories. You can select an image to enlarge it or op
 
 [![Transportation costs by mode and region beside total cost and average invoice delay for each site.](pbi/overview.png)](pbi/overview.png)
 
-Louisville had the highest transportation cost at $1,236,465,027.18. However, its average invoice delay was 18.98 days compared with 26.83 days in Guangzhou and 26.94 days in Chon Buri.
+Between 2022 and 2024, Louisville had the highest total transportation cost at approximately $1.24 billion. Despite accounting for the most transportation spending, Louisville had an average invoice delay of 18.98 days, compared with 26.83 days in Guangzhou and 26.94 days in Chon Buri. This showed that the manufacturing sites with the highest transportation costs did not necessarily experience the longest invoice delays.
 
 **Try it.** Select **2024** under **Year** and hover over the blue **AMER** bar for **Less Than Container Load**. The cost for that region and mode was about **$294 million** in 2024. Clear the year selection to return to the three-year totals.
 
@@ -126,8 +126,7 @@ I grouped the invoice amounts by shipping month in Python and used the same mont
 
 For the [forecast in the executive summary](#executive-summary), I used a 12-month seasonal cycle to forecast the next 12 months. The shaded area shows the 95% confidence interval.
 
-**Try it.** Select a division and keep **Site City** set to **All**. Compare the two container modes one at a time. Does the division follow the same spending pattern as the company? Clear both selections to see the combined forecast again.
-
+**Try it.** Select **Energy A** under **Division** and leave **Site City** set to **All**. Under **Transportation Mode**, select **Less Than Container Load** and then switch to **Full Container Load**. Compare how monthly transportation costs changed from 2022 through 2024 and how Power BI forecasts spending for each mode in 2025. Clear the division and transportation mode selections to return to the company-wide forecast.
 ### Data, Terms, and Definitions
 
 I included the project overview, sources, definitions, and contact information on the last page. In Power BI Desktop's editing view, hold **Ctrl** and click the information button in the upper right corner of any of the three report pages. Use the back button to return to the previous page.
