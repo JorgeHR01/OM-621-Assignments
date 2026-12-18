@@ -6,7 +6,7 @@ How can a company budget for transportation when invoices arrive weeks after a s
 
 On November 6, 2023, a Less Than Container Load shipment left the Louisville manufacturing site (US77) for Dallas. The **$104,107.73** invoice arrived 60 days later, on January 5, 2024. If the company had relied solely on invoices received by December 31 to calculate its transportation costs for 2023, this shipment would have been left out of the total.
 
-In Question 3 of my [Python notebook](notebook/assignment_2.ipynb), the 50% row in `tr["delay"].describe()` shows a median delay of **12 days** across 208,799 records. For [Less Than Container Load](plots/q4_after.png), the median was **60 days**, the same as the Dallas shipment. I would check for outstanding invoices in that mode first at month-end.
+In Question 3 of my [Python notebook](https://github.com/JorgeHR01/OM-621-Assignments/blob/main/notebook/assignment_2.ipynb), I calculated a median invoice delay of **12 days** across 208,799 records. For [Less Than Container Load](/assets/img/om621/q4_after.png), the median was **60 days**, the same as the Dallas shipment. I would check for outstanding invoices in that mode first at month-end.
 
 **Power BI demo.** In the [Power BI report](pbi/transportation_costs.pbix), open **Forecasting by Mode** with all filters cleared. The solid blue line shows monthly costs by shipping date. The dashed orange line shows the 2025 forecast.
 
