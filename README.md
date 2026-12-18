@@ -55,7 +55,7 @@ Therefore, I believe we should use Hunter's shipment activity alongside historic
 
 ### Question 1 — Comparing the data with what I requested in Assignment 1
 
-The dataset included the shipping date, invoice date, invoice amount, manufacturing site, transportation mode, division code, region, and destination. Since every shipment in the dataset already had an invoice date and amount, I could determine how long it took to receive each invoice and examine historical transportation costs. However, to estimate current outstanding transportation costs, I would also need an updated list of shipments and their corresponding invoice statuses. This allowed me to calculate how long it took to receive an invoice. I would still need the current invoice status to identify which shipments had yet to be invoiced.
+The dataset included the shipping date, invoice date, invoice amount, manufacturing site, transportation mode, division code, region, and destination. Since every shipment in the dataset already had an invoice date and amount, I could determine how long it took to receive each invoice and examine historical transportation costs. However, to estimate current outstanding transportation costs, I would also need an updated list of shipments and their corresponding invoice statuses.
 
 There were also 8,250 records without a site, 642 without a transportation mode, and 22,956 without a division. I included these records in the overall spending total. When I compared sites, for example, I left out the records that had no site code.
 
